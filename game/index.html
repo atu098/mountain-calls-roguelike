@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0f14; color: #d7e3ee; font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  #app { width: 1280px; height: 960px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px;
+         background: radial-gradient(1100px 620px at 30% -10%, #1b2b3d 0%, #0b0f14 62%); }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #35506b; padding-bottom: 8px; }
+  h1 { font-size: 30px; letter-spacing: 1px; color: #f2d492; }
+  h1 .sub { font-size: 16px; color: #8fb6d9; letter-spacing: 2px; }
+  #seedline { font-size: 16px; color: #9fd3a8; text-align: right; }
+  #phase { font-size: 17px; font-weight: bold; color: #ffd479; }
+  main { display: flex; gap: 16px; flex: 1; min-height: 0; }
+  #mapwrap { background: #0e1620; border: 2px solid #35506b; border-radius: 8px; padding: 10px 12px; }
+  #map { font-size: 20.5px; line-height: 1.22; letter-spacing: 1.7px; white-space: pre; user-select: none; cursor: pointer; }
+  #side { width: 372px; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: #101c29; border: 1.5px solid #35506b; border-radius: 8px; padding: 8px 12px; font-size: 15px; line-height: 1.38; }
+  .card h2 { font-size: 14px; letter-spacing: 2px; color: #8fb6d9; margin-bottom: 5px; }
+  .quest { color: #ffe9a8; font-size: 17px; font-weight: bold; }
+  .clue { color: #b8e6c3; font-style: italic; }
+  .gear span { display: inline-block; border: 1px solid #4a6f8f; border-radius: 5px; padding: 1px 7px; margin: 2px 3px 2px 0; background: #16283a; }
+  .gear span.miss { color: #5f7488; border-style: dashed; background: none; }
+  .bar { height: 13px; background: #26313d; border-radius: 4px; overflow: hidden; margin: 3px 0 6px; }
+  .bar i { display: block; height: 100%; }
+  #hpbar { background: linear-gradient(90deg, #d9534f, #f0ad4e); }
+  #stbar { background: linear-gradient(90deg, #3f9d63, #9fd3a8); }
+  #choice { border-color: #c9a227; background: #1d1a10; }
+  #choice b { color: #ffd479; }
+  #log { flex: 1; overflow: hidden; font-size: 14.5px; color: #a9bfd2; }
+  #log div:first-child { color: #e8f2fa; }
+  footer { display: flex; justify-content: space-between; font-size: 14.5px; color: #7e97ad; border-top: 1.5px solid #35506b; padding-top: 8px; }
+  footer b { color: #d7e3ee; }
+  .overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(5,9,13,.72); }
+  .overlay.on { display: flex; }
+  .panel { width: 760px; background: #101c29; border: 3px solid #c9a227; border-radius: 12px; padding: 34px 42px; text-align: center; }
+  .panel h2 { font-size: 40px; color: #f2d492; margin-bottom: 14px; }
+  .panel p { font-size: 19px; line-height: 1.6; color: #d7e3ee; }
+  .panel .stats { font-size: 17px; color: #9fd3a8; margin: 16px 0; line-height: 1.7; white-space: pre-line; }
+  .panel .hint { color: #8fb6d9; font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>⛰ WHEN THE MOUNTAIN CALLS <span class="sub">AN ASCII ROGUELIKE</span></h1>
+    <div><div id="phase">THE CLIMB</div><div id="seedline"></div></div>
+  </header>
+  <main>
+    <div id="mapwrap"><div id="map" title="Click a neighbouring tile to move or strike"></div></div>
+    <div id="side">
+      <div class="card" id="questcard"></div>
+      <div class="card" id="statcard"></div>
+      <div class="card" id="choice"></div>
+      <div class="card" id="log"></div>
+    </div>
+  </main>
+  <footer>
+    <div><b>Move/strike</b> WASD·arrows·vi &nbsp;<b>G</b> guard &nbsp;<b>H</b> shove &nbsp;<b>T</b> throw stone &nbsp;<b>Q</b> herb &nbsp;<b>.</b> wait &nbsp;<b>N</b> new seed</div>
+    <div>Art: pure ASCII glyphs drawn in code — no external asset packs used.</div>
+  </footer>
+</div>
+<div class="overlay" id="overlay"><div class="panel" id="panel"></div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
